@@ -25,7 +25,7 @@ body {
     max-width: 750px;
 }
 
-/* Xabar */
+/* Messages */
 .alert {
     padding: 0.9rem 1.2rem;
     border-radius: 0.9rem;
@@ -81,7 +81,7 @@ body {
     font-size: 0.95rem;
 }
 
-/* Form guruhlari */
+/* Form groups */
 .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -149,7 +149,7 @@ body {
     line-height: 1.5;
 }
 
-/* Fayl yuklash maydoni */
+/* File upload area */
 .file-upload-wrapper {
     position: relative;
 }
@@ -243,7 +243,7 @@ body {
     font-style: italic;
 }
 
-/* Tugmalar */
+/* Buttons */
 .form-actions {
     display: flex;
     gap: 1rem;
@@ -294,7 +294,7 @@ body {
     border-color: #b08968;
 }
 
-/* Orqaga havola */
+/* Back link */
 .back-link {
     display: inline-flex;
     align-items: center;

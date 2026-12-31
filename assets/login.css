@@ -15,7 +15,7 @@ body {
     overflow: hidden;
 }
 
-/* Dekorativ orqa fon elementlari */
+/* Decorative background shapes */
 body::before {
     content: '';
     position: absolute;
@@ -38,7 +38,7 @@ body::after {
     border-radius: 50%;
 }
 
-/* Xatolik xabari */
+/* Error toast */
 .error-toast {
     position: fixed;
     top: 25px;
@@ -104,7 +104,7 @@ form {
     z-index: 1;
 }
 
-/* Login ikonkasi */
+/* Login icon */
 .login-icon {
     display: flex;
     align-items: center;
@@ -121,7 +121,7 @@ form {
     color: #b08968;
 }
 
-/* Sarlavha */
+/* Title */
 .login-title {
     text-align: center;
     font-size: 1.6rem;
@@ -138,7 +138,7 @@ form {
     margin-bottom: 1.8rem;
 }
 
-/* Input maydonlar */
+/* Input fields */
 .input-group {
     position: relative;
     margin-bottom: 1rem;
@@ -176,7 +176,7 @@ form input::placeholder {
     color: #b8a590;
 }
 
-/* Raqamcha qatori */
+/* Captcha row */
 .captcha-row {
     display: flex;
     gap: 0.8rem;
@@ -224,7 +224,7 @@ form input::placeholder {
     min-width: 110px;
 }
 
-/* Tugma */
+/* Button */
 form button {
     width: 100%;
     margin-top: 0.5rem;
@@ -255,7 +255,7 @@ form button i {
     font-size: 0.9rem;
 }
 
-/* Footer matni */
+/* Footer text */
 .login-footer {
     text-align: center;
     margin-top: 1.5rem;

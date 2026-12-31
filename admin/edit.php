@@ -1,21 +1,21 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['logined']) || $_SESSION['logined'] !== true) {
+if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
     header("Location: login.php");
     exit;
 }
 
-// ID parametrini tekşiriş
+// Check the id parameter
 if (!isset($_GET['id']) || $_GET['id'] === '') {
     header("Location: index.php");
     exit;
 }
 
-$id = $_GET['id']; // String yoki integer bölişi mumkin
+$id = $_GET['id']; // May be a string or an integer
 $blogs = json_decode(file_get_contents('../data/blogs.json'), true);
 
-// Blogni ID böyiça topiş
+// Find the post by id
 $blog = null;
 $blogIndex = null;
 foreach ($blogs as $i => $b) {
@@ -26,7 +26,7 @@ foreach ($blogs as $i => $b) {
     }
 }
 
-// Blog topilmasa
+// Post not found
 if ($blog === null) {
     header("Location: index.php");
     exit;
@@ -36,9 +36,9 @@ $message = '';
 $messageType = '';
 $errorMessage = '';
 
-// Form yuborilganda
+// Form submitted
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Validatsiya
+    // Validation
     if (empty($_POST['alt'])) {
         $errorMessage = "Rasm uçun alt matni kiriting!";
     } elseif (empty($_POST['date'])) {
@@ -52,16 +52,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (empty($_POST['readMoreText'])) {
         $errorMessage = "Batafsil tugmasi matnini kiriting!";
     } else {
-        // Rasmni saqlaş
-        $imagePath = $blog['image']; // Eski rasm
+        // Keep the image
+        $imagePath = $blog['image']; // Current image
 
-        // Yangi rasm yuklangan bölsa
+        // A new image was uploaded
         if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK && !empty($_FILES['image']['name'])) {
-            // Fayl hajmi tekşiriş
+            // Check the file size
             if ($_FILES['image']['size'] > 5 * 1024 * 1024) {
                 $errorMessage = "Rasm hajmi 5 MB dan oşmasligi kerak!";
             } else {
-                // Eski rasmni öçiriş
+                // Delete the old image
                 if (!empty($blog['image']) && strpos($blog['image'], 'http') !== 0) {
                     $oldFile = '../' . $blog['image'];
                     if (file_exists($oldFile)) {
@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (empty($errorMessage)) {
-            // Ma'lumotlarni yangilaş
+            // Update the post
             $blogs[$blogIndex] = [
                 'id' => $blog['id'],
                 'image' => $imagePath,
@@ -97,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             file_put_contents('../data/blogs.json', json_encode($blogs, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
-            // Yangilangan blogni qayta öqiş
+            // Reload the updated post
             $blog = $blogs[$blogIndex];
             $message = "Blog muvaffaqiyatli yangilandi!";
             $messageType = "success";
@@ -105,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Rasm yölini aniqlaş
+// Resolve the image URL
 $imageSrc = $blog['image'];
 if (strpos($imageSrc, 'http') === 0) {
     $displaySrc = $imageSrc;
@@ -127,7 +127,7 @@ if (strpos($imageSrc, 'http') === 0) {
 
 <body>
 
-    <!-- Xatolik xabari -->
+    <!-- Error message -->
     <?php if (!empty($errorMessage)): ?>
         <div class="error-toast" id="errorToast">
             <i class="fas fa-exclamation-circle"></i>
@@ -137,12 +137,12 @@ if (strpos($imageSrc, 'http') === 0) {
     <?php endif; ?>
 
     <div class="form-container">
-        <!-- Orqaga -->
+        <!-- Back link -->
         <a href="index.php" class="back-link">
             <i class="fas fa-arrow-left"></i> Blog röyxatiga qaytiş
         </a>
 
-        <!-- Sarlavha -->
+        <!-- Heading -->
         <div class="form-header">
             <div class="icon-circle">
                 <i class="fas fa-pen-to-square"></i>
@@ -151,7 +151,7 @@ if (strpos($imageSrc, 'http') === 0) {
             <p>ID: <?= htmlspecialchars($id) ?> - "<?= htmlspecialchars($blog['title']) ?>"</p>
         </div>
 
-        <!-- Muvaffaqiyat xabari -->
+        <!-- Success message -->
         <?php if ($message): ?>
             <div class="success-toast" id="successToast">
                 <i class="fas fa-check-circle"></i>
@@ -163,7 +163,7 @@ if (strpos($imageSrc, 'http') === 0) {
         <!-- Form -->
         <form method="POST" action="" enctype="multipart/form-data">
             <div class="form-grid">
-                <!-- Joriy rasm -->
+                <!-- Current image -->
                 <div class="form-group full-width">
                     <label>
                         <i class="fas fa-image"></i> Joriy rasm
@@ -175,7 +175,7 @@ if (strpos($imageSrc, 'http') === 0) {
                         id="currentImage">
                 </div>
 
-                <!-- Yangi rasm yuklaş -->
+                <!-- New image upload -->
                 <div class="form-group full-width">
                     <label>
                         <i class="fas fa-cloud-upload-alt"></i> Yangi rasm yuklaş
@@ -202,7 +202,7 @@ if (strpos($imageSrc, 'http') === 0) {
                     </div>
                 </div>
 
-                <!-- Alt matni -->
+                <!-- Alt text -->
                 <div class="form-group full-width">
                     <label for="alt">
                         <i class="fas fa-tag"></i> Rasm uçun alt matni
@@ -215,7 +215,7 @@ if (strpos($imageSrc, 'http') === 0) {
                         value="<?= htmlspecialchars($blog['alt']) ?>">
                 </div>
 
-                <!-- Sana -->
+                <!-- Date -->
                 <div class="form-group">
                     <label for="date">
                         <i class="far fa-calendar-alt"></i> Sana
@@ -228,7 +228,7 @@ if (strpos($imageSrc, 'http') === 0) {
                         value="<?= htmlspecialchars($blog['date']) ?>">
                 </div>
 
-                <!-- Kategoriya -->
+                <!-- Category -->
                 <div class="form-group">
                     <label for="category">
                         <i class="fas fa-folder"></i> Kategoriya
@@ -245,7 +245,7 @@ if (strpos($imageSrc, 'http') === 0) {
                     </select>
                 </div>
 
-                <!-- Sarlavha -->
+                <!-- Heading -->
                 <div class="form-group full-width">
                     <label for="title">
                         <i class="fas fa-heading"></i> Sarlavha
@@ -258,7 +258,7 @@ if (strpos($imageSrc, 'http') === 0) {
                         value="<?= htmlspecialchars($blog['title']) ?>">
                 </div>
 
-                <!-- Tavsif -->
+                <!-- Description -->
                 <div class="form-group full-width">
                     <label for="description">
                         <i class="fas fa-align-left"></i> Tavsif (description)
@@ -269,7 +269,7 @@ if (strpos($imageSrc, 'http') === 0) {
                         placeholder="Blog haqida qisqaça tavsif yozing..."><?= htmlspecialchars($blog['description']) ?></textarea>
                 </div>
 
-                <!-- Tugma matni -->
+                <!-- Button text -->
                 <div class="form-group">
                     <label for="readMoreText">
                         <i class="fas fa-arrow-right"></i> "Batafsil" tugmasi matni
@@ -283,7 +283,7 @@ if (strpos($imageSrc, 'http') === 0) {
                 </div>
             </div>
 
-            <!-- Tugmalar -->
+            <!-- Buttons -->
             <div class="form-actions">
                 <a href="index.php" class="btn btn-cancel">
                     <i class="fas fa-times"></i> Bekor qiliş

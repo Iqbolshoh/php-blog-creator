@@ -1,24 +1,24 @@
 <?php
 session_start();
 
-// Barça PHP mantiqiy kodlar HTML dan oldin bölişi kerak
-if (isset($_SESSION['logined']) && $_SESSION['logined'] === true) {
+// All PHP logic must run before any HTML output
+if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
     header("Location: ./index.php");
     exit;
 }
 
-if (empty($_SESSION['raqamcha'])) {
-    $_SESSION['raqamcha'] = substr(uniqid(), -5);
+if (empty($_SESSION['captcha'])) {
+    $_SESSION['captcha'] = substr(uniqid(), -5);
 }
 
-// standart Login Parol 
+// Default login credentials
 $userName = 'admin';
 $userPassword = '12345678';
 
-// Xatolik xabarini saqlaş uçun
+// Holds the error message
 $errorMessage = '';
 
-// Form yuborilganda tekşiriş
+// Validate the submitted form
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     if (empty($_POST['username'])) {
@@ -31,13 +31,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $errorMessage = "Password maydonini töldiring!";
     } elseif (strlen($_POST['password']) < 8) {
         $errorMessage = "Password kamida 8 ta belgidan iborat bölişi kerak!";
-    } elseif (empty($_POST['raqamcha'])) {
+    } elseif (empty($_POST['captcha'])) {
         $errorMessage = "Raqamça maydonini töldiring!";
-    } elseif ($_SESSION['raqamcha'] != $_POST['raqamcha']) {
+    } elseif ($_SESSION['captcha'] != $_POST['captcha']) {
         $errorMessage = "Raqamça xato!";
 
-        // Raqamçani yangilaş (xato kiritilganda)
-        $_SESSION['raqamcha'] = substr(uniqid(), -5);
+        // Regenerate the captcha after a wrong attempt
+        $_SESSION['captcha'] = substr(uniqid(), -5);
     } else {
         $username = trim($_POST['username']);
         $password = $_POST['password'];
@@ -47,8 +47,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         } elseif ($userPassword !== $password) {
             $errorMessage = "Parol xato!";
         } else {
-            // Muvaffaqiyatli login
-            $_SESSION['logined'] = true;
+            // Successful login
+            $_SESSION['logged_in'] = true;
             $_SESSION['username'] = $userName;
             header("Location: ./index.php");
             exit;
@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <body>
 
-    <!-- Xatolik xabari -->
+    <!-- Error message -->
     <?php if (!empty($errorMessage)): ?>
         <div class="error-toast" id="errorToast">
             <i class="fas fa-exclamation-circle"></i>
@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <i class="fas fa-lock"></i>
         </div>
 
-        <!-- Sarlavha -->
+        <!-- Heading -->
         <h2 class="login-title">Xuş kelibsiz</h2>
         <p class="login-subtitle">Admin panelga kiriş</p>
 
@@ -101,21 +101,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <input type="password" name="password" placeholder="Password">
         </div>
 
-        <!-- Raqamça -->
+        <!-- Captcha -->
         <div class="captcha-row">
             <div class="input-group">
                 <i class="fas fa-shield-alt"></i>
-                <input type="text" name="raqamcha" placeholder="Raqamçani kiriting">
+                <input type="text" name="captcha" placeholder="Raqamçani kiriting">
             </div>
             <p class="captcha-code"
                 oncopy="return false"
                 oncut="return false"
                 oncontextmenu="return false">
-                <?= $_SESSION['raqamcha'] ?>
+                <?= $_SESSION['captcha'] ?>
             </p>
         </div>
 
-        <!-- Tugma -->
+        <!-- Submit button -->
         <button type="submit">
             <i class="fas fa-sign-in-alt"></i> Kiriş
         </button>
