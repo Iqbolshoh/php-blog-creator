@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['logined']) || $_SESSION['logined'] !== true) {
+if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
     header("Location: login.php");
     exit;
 }
@@ -9,7 +9,7 @@ if (!isset($_SESSION['logined']) || $_SESSION['logined'] !== true) {
 $errorMessage = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    // Validatsiya
+    // Validation
     if (empty($_FILES['image']['name'])) {
         $errorMessage = "Rasmni tanlang!";
     } elseif ($_FILES['image']['size'] > 5 * 1024 * 1024) {
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     } elseif (empty($_POST['readMoreText'])) {
         $errorMessage = "Batafsil tugmasi matnini kiriting!";
     } else {
-        // Rasm yuklaş
+        // Image upload
         $fileName = time() . '_' . basename($_FILES['image']['name']);
         $targetFile = '../uploads/' . $fileName;
 
@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $blogs = [];
             }
 
-            // Yangi ID: mavjud ID larning eng kattasidan 1 ta katta
+            // New ID: one more than the largest existing ID
             $maxId = 0;
             foreach ($blogs as $b) {
                 if (isset($b['id']) && (int)$b['id'] > $maxId) {
@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <body>
 
-    <!-- Xatolik xabari -->
+    <!-- Error message -->
     <?php if (!empty($errorMessage)): ?>
         <div class="error-toast" id="errorToast">
             <i class="fas fa-exclamation-circle"></i>
@@ -95,12 +95,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <?php endif; ?>
 
     <div class="form-container">
-        <!-- Orqaga -->
+        <!-- Back link -->
         <a href="index.php" class="back-link">
             <i class="fas fa-arrow-left"></i> Blog röyxatiga qaytiş
         </a>
 
-        <!-- Sarlavha -->
+        <!-- Heading -->
         <div class="form-header">
             <div class="icon-circle">
                 <i class="fas fa-pen-to-square"></i>
@@ -112,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <!-- Form -->
         <form method="POST" action="" enctype="multipart/form-data">
             <div class="form-grid">
-                <!-- Rasm yuklaş -->
+                <!-- Image upload -->
                 <div class="form-group full-width">
                     <label>
                         <i class="fas fa-image"></i> Rasm yuklaş
@@ -135,7 +135,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     </span>
                 </div>
 
-                <!-- Alt matni -->
+                <!-- Alt text -->
                 <div class="form-group full-width">
                     <label for="alt">
                         <i class="fas fa-tag"></i> Rasm uçun alt matni
@@ -148,7 +148,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         value="<?= isset($_POST['alt']) ? htmlspecialchars($_POST['alt']) : '' ?>">
                 </div>
 
-                <!-- Sana -->
+                <!-- Date -->
                 <div class="form-group">
                     <label for="date">
                         <i class="far fa-calendar-alt"></i> Sana
@@ -161,7 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         value="<?= isset($_POST['date']) ? htmlspecialchars($_POST['date']) : '' ?>">
                 </div>
 
-                <!-- Kategoriya -->
+                <!-- Category -->
                 <div class="form-group">
                     <label for="category">
                         <i class="fas fa-folder"></i> Kategoriya
@@ -178,7 +178,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     </select>
                 </div>
 
-                <!-- Sarlavha -->
+                <!-- Heading -->
                 <div class="form-group full-width">
                     <label for="title">
                         <i class="fas fa-heading"></i> Sarlavha
@@ -191,7 +191,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         value="<?= isset($_POST['title']) ? htmlspecialchars($_POST['title']) : '' ?>">
                 </div>
 
-                <!-- Tavsif -->
+                <!-- Description -->
                 <div class="form-group full-width">
                     <label for="description">
                         <i class="fas fa-align-left"></i> Tavsif (description)
@@ -202,7 +202,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         placeholder="Blog haqida qisqaça tavsif yozing..."><?= isset($_POST['description']) ? htmlspecialchars($_POST['description']) : '' ?></textarea>
                 </div>
 
-                <!-- Tugma matni -->
+                <!-- Button text -->
                 <div class="form-group">
                     <label for="readMoreText">
                         <i class="fas fa-arrow-right"></i> "Batafsil" tugmasi matni
@@ -216,7 +216,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 </div>
             </div>
 
-            <!-- Tugmalar -->
+            <!-- Buttons -->
             <div class="form-actions">
                 <a href="index.php" class="btn btn-cancel">
                     <i class="fas fa-times"></i> Bekor qiliş
@@ -228,7 +228,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </form>
     </div>
 
-    <!-- Rasm oldindan köriş JavaScript -->
+    <!-- Image preview script -->
     <script>
         function previewFile() {
             const fileInput = document.getElementById('image');

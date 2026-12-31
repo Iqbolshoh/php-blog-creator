@@ -17,7 +17,7 @@ body {
     margin: 0 auto;
 }
 
-/* Header qismi */
+/* Header */
 .admin-header {
     display: flex;
     justify-content: space-between;
@@ -50,7 +50,7 @@ body {
     flex-wrap: wrap;
 }
 
-/* Tugmalar */
+/* Buttons */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -128,7 +128,7 @@ body {
     border-color: #b08968;
 }
 
-/* Jadval konteyneri */
+/* Table container */
 .table-wrapper {
     background: #ffffff;
     border-radius: 1.5rem;
@@ -183,7 +183,7 @@ tbody td {
     color: #4a3a2c;
 }
 
-/* Rasm ustuni */
+/* Image column */
 .td-image img {
     width: 65px;
     height: 50px;
@@ -199,7 +199,7 @@ tbody td {
     position: relative;
 }
 
-/* Sarlavha */
+/* Title */
 .td-title {
     font-weight: 600;
     color: #3e2e21;
@@ -209,7 +209,7 @@ tbody td {
     overflow: hidden;
 }
 
-/* Tavsif */
+/* Description */
 .td-desc {
     max-width: 220px;
     display: -webkit-box;
@@ -220,7 +220,7 @@ tbody td {
     line-height: 1.4;
 }
 
-/* Kategoriya badge */
+/* Category badge */
 .category-badge {
     display: inline-block;
     padding: 0.3rem 0.8rem;
@@ -233,7 +233,7 @@ tbody td {
     color: #b08968;
 }
 
-/* Sanasi */
+/* Date */
 .td-date {
     white-space: nowrap;
     color: #8b6b4f;
@@ -241,14 +241,14 @@ tbody td {
     font-size: 0.85rem;
 }
 
-/* Action tugmalar */
+/* Action buttons */
 .action-btns {
     display: flex;
     gap: 0.5rem;
     flex-wrap: wrap;
 }
 
-/* Bo'sh holat */
+/* Empty state */
 .empty-state {
     text-align: center;
     padding: 3rem;

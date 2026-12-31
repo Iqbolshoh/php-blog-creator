@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['logined']) || $_SESSION['logined'] !== true) {
+if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
     header("Location: login.php");
     exit;
 }
@@ -42,7 +42,7 @@ $blogs = json_decode(file_get_contents('../data/blogs.json'), true);
             </div>
         </div>
 
-        <!-- Jadval -->
+        <!-- Table -->
         <div class="table-wrapper">
             <div class="table-scroll">
                 <?php if (!empty($blogs)) : ?>
@@ -86,7 +86,7 @@ $blogs = json_decode(file_get_contents('../data/blogs.json'), true);
                                     <td><?= htmlspecialchars($blog['readMoreText']) ?></td>
                                     <td>
                                         <div class="action-btns">
-                                            <!-- Edit tugmasi -->
+                                            <!-- Edit button -->
                                             <a href="edit.php?id=<?= $blog['id'] ?>" class="btn btn-edit">
                                                 <i class="fas fa-pen-to-square"></i> Tahrirlaş
                                             </a>
