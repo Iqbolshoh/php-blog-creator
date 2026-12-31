@@ -15,7 +15,7 @@ $blogs = json_decode(file_get_contents('../data/blogs.json'), true);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog boşqaruvi | Admin panel</title>
+    <title>Blog boşqaruvi | Blog Creator</title>
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../assets/admin.css">

@@ -2,7 +2,7 @@
     <div class="header-inner">
         <a href="#" class="logo">
             <i class="fas fa-feather-alt"></i>
-            <span>BlogMania</span>
+            <span>Blog Creator</span>
         </a>
 
         <div class="header-actions">

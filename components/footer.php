@@ -3,7 +3,7 @@
         <div class="footer-brand">
             <a href="#" class="logo" style="font-size: 1.3rem;">
                 <i class="fas fa-feather-alt"></i>
-                <span>BlogMania</span>
+                <span>Blog Creator</span>
             </a>
             <p>Ilhomlantiruvçi hikoyalar, foydali maslahatlar va qiziqarli yangiliklar har kuni siz uçun.</p>
         </div>
@@ -18,6 +18,6 @@
     </div>
 
     <div class="footer-bottom">
-        <span>&copy; 2026 BlogMania. Barça huquqlar himoyalangan.</span>
+        <span>&copy; 2026 Blog Creator. Barça huquqlar himoyalangan.</span>
     </div>
 </footer>
