@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-// Barcha PHP mantiqiy kodlar HTML dan oldin bo'lishi kerak
+// Barça PHP mantiqiy kodlar HTML dan oldin bölişi kerak
 if (isset($_SESSION['logined']) && $_SESSION['logined'] === true) {
     header("Location: ./index.php");
     exit;
@@ -15,35 +15,35 @@ if (empty($_SESSION['raqamcha'])) {
 $userName = 'admin';
 $userPassword = '12345678';
 
-// Xatolik xabarini saqlash uchun
+// Xatolik xabarini saqlaş uçun
 $errorMessage = '';
 
-// Form yuborilganda tekshirish
+// Form yuborilganda tekşiriş
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     if (empty($_POST['username'])) {
-        $errorMessage = "Username maydonini to'ldiring!";
+        $errorMessage = "Username maydonini töldiring!";
     } elseif (strlen($_POST['username']) < 3) {
-        $errorMessage = "Username kamida 3 ta belgidan iborat bo'lishi kerak!";
+        $errorMessage = "Username kamida 3 ta belgidan iborat bölişi kerak!";
     } elseif (!preg_match('/^[a-z0-9_]+$/', $_POST['username'])) {
-        $errorMessage = "Username faqat a-z, 0-9 va _ belgilaridan iborat bo'lishi mumkin!";
+        $errorMessage = "Username faqat a-z, 0-9 va _ belgilaridan iborat bölişi mumkin!";
     } elseif (empty($_POST['password'])) {
-        $errorMessage = "Password maydonini to'ldiring!";
+        $errorMessage = "Password maydonini töldiring!";
     } elseif (strlen($_POST['password']) < 8) {
-        $errorMessage = "Password kamida 8 ta belgidan iborat bo'lishi kerak!";
+        $errorMessage = "Password kamida 8 ta belgidan iborat bölişi kerak!";
     } elseif (empty($_POST['raqamcha'])) {
-        $errorMessage = "Raqamcha maydonini to'ldiring!";
+        $errorMessage = "Raqamça maydonini töldiring!";
     } elseif ($_SESSION['raqamcha'] != $_POST['raqamcha']) {
-        $errorMessage = "Raqamcha xato!";
+        $errorMessage = "Raqamça xato!";
 
-        // Raqamchani yangilash (xato kiritilganda)
+        // Raqamçani yangilaş (xato kiritilganda)
         $_SESSION['raqamcha'] = substr(uniqid(), -5);
     } else {
         $username = trim($_POST['username']);
         $password = $_POST['password'];
 
         if ($username !== $userName) {
-            $errorMessage = "Bunaqa foydalanuvchi mavjud emas!";
+            $errorMessage = "Bunaqa foydalanuvçi mavjud emas!";
         } elseif ($userPassword !== $password) {
             $errorMessage = "Parol xato!";
         } else {
@@ -86,8 +86,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </div>
 
         <!-- Sarlavha -->
-        <h2 class="login-title">Xush kelibsiz</h2>
-        <p class="login-subtitle">Admin panelga kirish</p>
+        <h2 class="login-title">Xuş kelibsiz</h2>
+        <p class="login-subtitle">Admin panelga kiriş</p>
 
         <!-- Username -->
         <div class="input-group">
@@ -101,11 +101,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <input type="password" name="password" placeholder="Password">
         </div>
 
-        <!-- Raqamcha -->
+        <!-- Raqamça -->
         <div class="captcha-row">
             <div class="input-group">
                 <i class="fas fa-shield-alt"></i>
-                <input type="text" name="raqamcha" placeholder="Raqamchani kiriting">
+                <input type="text" name="raqamcha" placeholder="Raqamçani kiriting">
             </div>
             <p class="captcha-code"
                 oncopy="return false"
@@ -117,7 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         <!-- Tugma -->
         <button type="submit">
-            <i class="fas fa-sign-in-alt"></i> Kirish
+            <i class="fas fa-sign-in-alt"></i> Kiriş
         </button>
 
         <!-- Footer -->

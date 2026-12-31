@@ -6,11 +6,11 @@
         </a>
 
         <div class="header-actions">
-            <button class="btn-search" aria-label="Qidirish">
+            <button class="btn-search" aria-label="Qidiriş">
                 <i class="fas fa-search"></i>
             </button>
             <button class="btn-subscribe">
-                <i class="fas fa-bell"></i> Obuna bo'lish
+                <i class="fas fa-bell"></i> Obuna böliş
             </button>
         </div>
     </div>

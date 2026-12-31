@@ -15,7 +15,7 @@ $blogs = json_decode(file_get_contents('../data/blogs.json'), true);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog boshqaruvi | Admin panel</title>
+    <title>Blog boşqaruvi | Admin panel</title>
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../assets/admin.css">
@@ -27,17 +27,17 @@ $blogs = json_decode(file_get_contents('../data/blogs.json'), true);
         <div class="admin-header">
             <h1>
                 <i class="fas fa-newspaper"></i>
-                Blog boshqaruvi
+                Blog boşqaruvi
             </h1>
             <div class="header-actions">
                 <a href="../" class="btn btn-back">
                     <i class="fas fa-arrow-left"></i> Orqaga
                 </a>
                 <a href="create.php" class="btn btn-primary">
-                    <i class="fas fa-plus-circle"></i> Yangi blog yaratish
+                    <i class="fas fa-plus-circle"></i> Yangi blog yaratiş
                 </a>
                 <a href="logout.php" class="btn btn-logout">
-                    <i class="fas fa-sign-out-alt"></i> Chiqish
+                    <i class="fas fa-sign-out-alt"></i> Çiqiş
                 </a>
             </div>
         </div>
@@ -88,13 +88,13 @@ $blogs = json_decode(file_get_contents('../data/blogs.json'), true);
                                         <div class="action-btns">
                                             <!-- Edit tugmasi -->
                                             <a href="edit.php?id=<?= $blog['id'] ?>" class="btn btn-edit">
-                                                <i class="fas fa-pen-to-square"></i> Tahrirlash
+                                                <i class="fas fa-pen-to-square"></i> Tahrirlaş
                                             </a>
                                             <!-- Delete form -->
-                                            <form action="delete.php" method="POST" class="delete-form" onsubmit="return confirm('Rostdan ham ushbu blogni o\'chirmoqchimisiz?');">
+                                            <form action="delete.php" method="POST" class="delete-form" onsubmit="return confirm('Rostdan ham uşbu blogni öçirmoqçimisiz?');">
                                                 <input type="hidden" name="id" value="<?= $blog['id'] ?>">
                                                 <button type="submit" class="btn btn-delete">
-                                                    <i class="fas fa-trash-can"></i> O'chirish
+                                                    <i class="fas fa-trash-can"></i> Öçiriş
                                                 </button>
                                             </form>
                                         </div>
@@ -106,9 +106,9 @@ $blogs = json_decode(file_get_contents('../data/blogs.json'), true);
                 <?php else : ?>
                     <div class="empty-state">
                         <i class="fas fa-folder-open"></i>
-                        <p>Hozircha hech qanday blog mavjud emas.</p>
+                        <p>Hozirça heç qanday blog mavjud emas.</p>
                         <a href="create.php" class="btn btn-primary" style="margin-top:1rem;">
-                            <i class="fas fa-plus-circle"></i> Birinchi blogni yaratish
+                            <i class="fas fa-plus-circle"></i> Birinçi blogni yaratiş
                         </a>
                     </div>
                 <?php endif; ?>
