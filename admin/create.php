@@ -13,9 +13,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (empty($_FILES['image']['name'])) {
         $errorMessage = "Rasmni tanlang!";
     } elseif ($_FILES['image']['size'] > 5 * 1024 * 1024) {
-        $errorMessage = "Rasm hajmi 5 MB dan oshmasligi kerak!";
+        $errorMessage = "Rasm hajmi 5 MB dan oşmasligi kerak!";
     } elseif (empty($_POST['alt'])) {
-        $errorMessage = "Rasm uchun alt matni kiriting!";
+        $errorMessage = "Rasm uçun alt matni kiriting!";
     } elseif (empty($_POST['date'])) {
         $errorMessage = "Sana kiriting!";
     } elseif (empty($_POST['category'])) {
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     } elseif (empty($_POST['readMoreText'])) {
         $errorMessage = "Batafsil tugmasi matnini kiriting!";
     } else {
-        // Rasm yuklash
+        // Rasm yuklaş
         $fileName = time() . '_' . basename($_FILES['image']['name']);
         $targetFile = '../uploads/' . $fileName;
 
@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             header("Location: index.php");
             exit;
         } else {
-            $errorMessage = "Faylni yuklashda xatolik yuz berdi!";
+            $errorMessage = "Faylni yuklaşda xatolik yuz berdi!";
         }
     }
 }
@@ -78,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yangi blog yaratish | Admin panel</title>
+    <title>Yangi blog yaratiş | Admin panel</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../assets/create-edit.css">
 </head>
@@ -97,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <div class="form-container">
         <!-- Orqaga -->
         <a href="index.php" class="back-link">
-            <i class="fas fa-arrow-left"></i> Blog ro'yxatiga qaytish
+            <i class="fas fa-arrow-left"></i> Blog röyxatiga qaytiş
         </a>
 
         <!-- Sarlavha -->
@@ -105,21 +105,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <div class="icon-circle">
                 <i class="fas fa-pen-to-square"></i>
             </div>
-            <h1>Yangi blog yaratish</h1>
-            <p>Barcha maydonlarni to'ldiring va saqlash tugmasini bosing</p>
+            <h1>Yangi blog yaratiş</h1>
+            <p>Barça maydonlarni töldiring va saqlaş tugmasini bosing</p>
         </div>
 
         <!-- Form -->
         <form method="POST" action="" enctype="multipart/form-data">
             <div class="form-grid">
-                <!-- Rasm yuklash -->
+                <!-- Rasm yuklaş -->
                 <div class="form-group full-width">
                     <label>
-                        <i class="fas fa-image"></i> Rasm yuklash
+                        <i class="fas fa-image"></i> Rasm yuklaş
                     </label>
                     <div class="file-upload-area" id="fileUploadArea">
                         <i class="fas fa-cloud-upload-alt"></i>
-                        <span class="upload-text">Rasm tanlash uchun bosing</span>
+                        <span class="upload-text">Rasm tanlaş uçun bosing</span>
                         <span class="upload-hint">JPG, PNG yoki WEBP (max 5MB)</span>
                         <input
                             type="file"
@@ -128,7 +128,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             accept="image/jpeg, image/png, image/webp"
                             onchange="previewFile()">
                     </div>
-                    <img id="imagePreview" class="image-preview" alt="Rasm oldindan ko'rish">
+                    <img id="imagePreview" class="image-preview" alt="Rasm oldindan köriş">
                     <span class="file-name" id="fileName">
                         <i class="fas fa-check-circle"></i>
                         <span id="fileNameText"></span>
@@ -138,13 +138,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <!-- Alt matni -->
                 <div class="form-group full-width">
                     <label for="alt">
-                        <i class="fas fa-tag"></i> Rasm uchun alt matni
+                        <i class="fas fa-tag"></i> Rasm uçun alt matni
                     </label>
                     <input
                         type="text"
                         id="alt"
                         name="alt"
-                        placeholder="Tog' manzarasi"
+                        placeholder="Toğ manzarasi"
                         value="<?= isset($_POST['alt']) ? htmlspecialchars($_POST['alt']) : '' ?>">
                 </div>
 
@@ -199,7 +199,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <textarea
                         id="description"
                         name="description"
-                        placeholder="Blog haqida qisqacha tavsif yozing..."><?= isset($_POST['description']) ? htmlspecialchars($_POST['description']) : '' ?></textarea>
+                        placeholder="Blog haqida qisqaça tavsif yozing..."><?= isset($_POST['description']) ? htmlspecialchars($_POST['description']) : '' ?></textarea>
                 </div>
 
                 <!-- Tugma matni -->
@@ -219,16 +219,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <!-- Tugmalar -->
             <div class="form-actions">
                 <a href="index.php" class="btn btn-cancel">
-                    <i class="fas fa-times"></i> Bekor qilish
+                    <i class="fas fa-times"></i> Bekor qiliş
                 </a>
                 <button type="submit" class="btn btn-save">
-                    <i class="fas fa-save"></i> Saqlash
+                    <i class="fas fa-save"></i> Saqlaş
                 </button>
             </div>
         </form>
     </div>
 
-    <!-- Rasm oldindan ko'rish JavaScript -->
+    <!-- Rasm oldindan köriş JavaScript -->
     <script>
         function previewFile() {
             const fileInput = document.getElementById('image');

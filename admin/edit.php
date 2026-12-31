@@ -6,16 +6,16 @@ if (!isset($_SESSION['logined']) || $_SESSION['logined'] !== true) {
     exit;
 }
 
-// ID parametrini tekshirish
+// ID parametrini tekşiriş
 if (!isset($_GET['id']) || $_GET['id'] === '') {
     header("Location: index.php");
     exit;
 }
 
-$id = $_GET['id']; // String yoki integer bo'lishi mumkin
+$id = $_GET['id']; // String yoki integer bölişi mumkin
 $blogs = json_decode(file_get_contents('../data/blogs.json'), true);
 
-// Blogni ID bo'yicha topish
+// Blogni ID böyiça topiş
 $blog = null;
 $blogIndex = null;
 foreach ($blogs as $i => $b) {
@@ -40,7 +40,7 @@ $errorMessage = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Validatsiya
     if (empty($_POST['alt'])) {
-        $errorMessage = "Rasm uchun alt matni kiriting!";
+        $errorMessage = "Rasm uçun alt matni kiriting!";
     } elseif (empty($_POST['date'])) {
         $errorMessage = "Sana kiriting!";
     } elseif (empty($_POST['category'])) {
@@ -52,16 +52,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (empty($_POST['readMoreText'])) {
         $errorMessage = "Batafsil tugmasi matnini kiriting!";
     } else {
-        // Rasmni saqlash
+        // Rasmni saqlaş
         $imagePath = $blog['image']; // Eski rasm
 
-        // Yangi rasm yuklangan bo'lsa
+        // Yangi rasm yuklangan bölsa
         if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK && !empty($_FILES['image']['name'])) {
-            // Fayl hajmi tekshirish
+            // Fayl hajmi tekşiriş
             if ($_FILES['image']['size'] > 5 * 1024 * 1024) {
-                $errorMessage = "Rasm hajmi 5 MB dan oshmasligi kerak!";
+                $errorMessage = "Rasm hajmi 5 MB dan oşmasligi kerak!";
             } else {
-                // Eski rasmni o'chirish
+                // Eski rasmni öçiriş
                 if (!empty($blog['image']) && strpos($blog['image'], 'http') !== 0) {
                     $oldFile = '../' . $blog['image'];
                     if (file_exists($oldFile)) {
@@ -83,7 +83,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (empty($errorMessage)) {
-            // Ma'lumotlarni yangilash
+            // Ma'lumotlarni yangilaş
             $blogs[$blogIndex] = [
                 'id' => $blog['id'],
                 'image' => $imagePath,
@@ -97,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             file_put_contents('../data/blogs.json', json_encode($blogs, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
-            // Yangilangan blogni qayta o'qish
+            // Yangilangan blogni qayta öqiş
             $blog = $blogs[$blogIndex];
             $message = "Blog muvaffaqiyatli yangilandi!";
             $messageType = "success";
@@ -105,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Rasm yo'lini aniqlash
+// Rasm yölini aniqlaş
 $imageSrc = $blog['image'];
 if (strpos($imageSrc, 'http') === 0) {
     $displaySrc = $imageSrc;
@@ -120,7 +120,7 @@ if (strpos($imageSrc, 'http') === 0) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blogni tahrirlash | Admin panel</title>
+    <title>Blogni tahrirlaş | Admin panel</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="../assets/create-edit.css">
 </head>
@@ -139,7 +139,7 @@ if (strpos($imageSrc, 'http') === 0) {
     <div class="form-container">
         <!-- Orqaga -->
         <a href="index.php" class="back-link">
-            <i class="fas fa-arrow-left"></i> Blog ro'yxatiga qaytish
+            <i class="fas fa-arrow-left"></i> Blog röyxatiga qaytiş
         </a>
 
         <!-- Sarlavha -->
@@ -147,7 +147,7 @@ if (strpos($imageSrc, 'http') === 0) {
             <div class="icon-circle">
                 <i class="fas fa-pen-to-square"></i>
             </div>
-            <h1>Blogni tahrirlash</h1>
+            <h1>Blogni tahrirlaş</h1>
             <p>ID: <?= htmlspecialchars($id) ?> - "<?= htmlspecialchars($blog['title']) ?>"</p>
         </div>
 
@@ -175,15 +175,15 @@ if (strpos($imageSrc, 'http') === 0) {
                         id="currentImage">
                 </div>
 
-                <!-- Yangi rasm yuklash -->
+                <!-- Yangi rasm yuklaş -->
                 <div class="form-group full-width">
                     <label>
-                        <i class="fas fa-cloud-upload-alt"></i> Yangi rasm yuklash
+                        <i class="fas fa-cloud-upload-alt"></i> Yangi rasm yuklaş
                     </label>
                     <div class="file-upload-wrapper">
                         <div class="file-upload-area" id="fileUploadArea">
                             <i class="fas fa-cloud-upload-alt"></i>
-                            <span class="upload-text">Yangi rasm tanlash uchun bosing</span>
+                            <span class="upload-text">Yangi rasm tanlaş uçun bosing</span>
                             <span class="upload-hint">JPG, PNG yoki WEBP (max 5MB)</span>
                             <input
                                 type="file"
@@ -205,13 +205,13 @@ if (strpos($imageSrc, 'http') === 0) {
                 <!-- Alt matni -->
                 <div class="form-group full-width">
                     <label for="alt">
-                        <i class="fas fa-tag"></i> Rasm uchun alt matni
+                        <i class="fas fa-tag"></i> Rasm uçun alt matni
                     </label>
                     <input
                         type="text"
                         id="alt"
                         name="alt"
-                        placeholder="Tog' manzarasi"
+                        placeholder="Toğ manzarasi"
                         value="<?= htmlspecialchars($blog['alt']) ?>">
                 </div>
 
@@ -266,7 +266,7 @@ if (strpos($imageSrc, 'http') === 0) {
                     <textarea
                         id="description"
                         name="description"
-                        placeholder="Blog haqida qisqacha tavsif yozing..."><?= htmlspecialchars($blog['description']) ?></textarea>
+                        placeholder="Blog haqida qisqaça tavsif yozing..."><?= htmlspecialchars($blog['description']) ?></textarea>
                 </div>
 
                 <!-- Tugma matni -->
@@ -286,10 +286,10 @@ if (strpos($imageSrc, 'http') === 0) {
             <!-- Tugmalar -->
             <div class="form-actions">
                 <a href="index.php" class="btn btn-cancel">
-                    <i class="fas fa-times"></i> Bekor qilish
+                    <i class="fas fa-times"></i> Bekor qiliş
                 </a>
                 <button type="submit" class="btn btn-save">
-                    <i class="fas fa-save"></i> Yangilash
+                    <i class="fas fa-save"></i> Yangilaş
                 </button>
             </div>
         </form>

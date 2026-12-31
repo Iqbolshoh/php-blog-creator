@@ -5,7 +5,7 @@
                 <i class="fas fa-feather-alt"></i>
                 <span>BlogMania</span>
             </a>
-            <p>Ilhomlantiruvchi hikoyalar, foydali maslahatlar va qiziqarli yangiliklar har kuni siz uchun.</p>
+            <p>Ilhomlantiruvçi hikoyalar, foydali maslahatlar va qiziqarli yangiliklar har kuni siz uçun.</p>
         </div>
 
         <div class="social-icons">
@@ -18,6 +18,6 @@
     </div>
 
     <div class="footer-bottom">
-        <span>&copy; 2026 BlogMania. Barcha huquqlar himoyalangan.</span>
+        <span>&copy; 2026 BlogMania. Barça huquqlar himoyalangan.</span>
     </div>
 </footer>
