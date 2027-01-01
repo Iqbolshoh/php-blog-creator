@@ -36,6 +36,7 @@ There is **no database**: every post is stored in one JSON file (`data/blogs.jso
 - ✏️ **Edit posts**: keep the current image or upload a new one, and see a success message after saving.
 - 🗑️ **Delete posts** after a confirmation prompt. The uploaded image is removed too.
 - ⚠️ **Clear validation messages** in a toast for every missing field.
+- 🛡️ **Safe by default**: uploads are checked to be real JPG/PNG/WEBP images and get random names, every admin form has a CSRF token, and all post text is HTML-escaped.
 - 🏷️ **Seven categories**: travel, food, technology, books, sports, health and business.
 - 📱 **Mobile friendly** pages, from 390 px phones up to wide desktops.
 - 💾 **No database needed**: posts live in `data/blogs.json`.
@@ -130,7 +131,8 @@ php-blog-creator/
 │   ├── create.php       # 📝 new post form + image upload
 │   ├── edit.php         # ✏️ edit form, optional new image
 │   ├── delete.php       # 🗑️ deletes a post and its image (POST only)
-│   └── logout.php       # 🚪 ends the session
+│   ├── logout.php       # 🚪 ends the session
+│   └── helpers.php      # 🧰 login guard, CSRF tokens, JSON storage, safe image upload
 ├── assets/
 │   ├── style.css        # public blog styles
 │   ├── admin.css        # dashboard styles

@@ -1,46 +1,41 @@
 <?php
 session_start();
-
-if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
-    header("Location: login.php");
-    exit;
-}
+require __DIR__ . '/helpers.php';
+require_login();
 
 $errorMessage = '';
+$fields = ['alt', 'date', 'category', 'title', 'description', 'readMoreText'];
+$input = [];
+foreach ($fields as $field) {
+    $input[$field] = is_string($_POST[$field] ?? null) ? trim($_POST[$field]) : '';
+}
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Validation
-    if (empty($_FILES['image']['name'])) {
+    if (!csrf_valid()) {
+        $errorMessage = "Sahifa eskirgan, qaytadan urinib köring!";
+    } elseif (empty($_FILES['image']['name'])) {
         $errorMessage = "Rasmni tanlang!";
-    } elseif ($_FILES['image']['size'] > 5 * 1024 * 1024) {
-        $errorMessage = "Rasm hajmi 5 MB dan oşmasligi kerak!";
-    } elseif (empty($_POST['alt'])) {
+    } elseif ($input['alt'] === '') {
         $errorMessage = "Rasm uçun alt matni kiriting!";
-    } elseif (empty($_POST['date'])) {
+    } elseif ($input['date'] === '') {
         $errorMessage = "Sana kiriting!";
-    } elseif (empty($_POST['category'])) {
+    } elseif ($input['category'] === '') {
         $errorMessage = "Kategoriyani tanlang!";
-    } elseif (empty($_POST['title'])) {
+    } elseif ($input['title'] === '') {
         $errorMessage = "Sarlavha kiriting!";
-    } elseif (empty($_POST['description'])) {
+    } elseif ($input['description'] === '') {
         $errorMessage = "Tavsif kiriting!";
-    } elseif (empty($_POST['readMoreText'])) {
+    } elseif ($input['readMoreText'] === '') {
         $errorMessage = "Batafsil tugmasi matnini kiriting!";
     } else {
         // Image upload
-        $fileName = time() . '_' . basename($_FILES['image']['name']);
-        $targetFile = '../uploads/' . $fileName;
+        $imagePath = store_uploaded_image($_FILES['image'], $uploadError);
 
-        if (!is_dir('../uploads/')) {
-            mkdir('../uploads/', 0755, true);
-        }
-
-        if (move_uploaded_file($_FILES['image']['tmp_name'], $targetFile)) {
-            $blogs = json_decode(file_get_contents('../data/blogs.json'), true);
-
-            if (!is_array($blogs)) {
-                $blogs = [];
-            }
+        if ($imagePath === null) {
+            $errorMessage = $uploadError;
+        } else {
+            $blogs = load_blogs();
 
             // New ID: one more than the largest existing ID
             $maxId = 0;
@@ -49,24 +44,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     $maxId = (int)$b['id'];
                 }
             }
-            $newId = $maxId + 1;
 
-            $blogs[] = [
-                'id' => $newId,
-                'image' => 'uploads/' . $fileName,
-                'alt' => $_POST['alt'],
-                'date' => $_POST['date'],
-                'category' => $_POST['category'],
-                'title' => $_POST['title'],
-                'description' => $_POST['description'],
-                'readMoreText' => $_POST['readMoreText']
-            ];
+            $blogs[] = ['id' => $maxId + 1, 'image' => $imagePath] + $input;
 
-            file_put_contents('../data/blogs.json', json_encode($blogs, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+            save_blogs($blogs);
             header("Location: index.php");
             exit;
-        } else {
-            $errorMessage = "Faylni yuklaşda xatolik yuz berdi!";
         }
     }
 }
@@ -111,6 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         <!-- Form -->
         <form method="POST" action="" enctype="multipart/form-data">
+            <?= csrf_field() ?>
             <div class="form-grid">
                 <!-- Image upload -->
                 <div class="form-group full-width">
@@ -145,7 +129,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         id="alt"
                         name="alt"
                         placeholder="Toğ manzarasi"
-                        value="<?= isset($_POST['alt']) ? htmlspecialchars($_POST['alt']) : '' ?>">
+                        value="<?= htmlspecialchars($input['alt']) ?>">
                 </div>
 
                 <!-- Date -->
@@ -158,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         id="date"
                         name="date"
                         placeholder="19-iyun, 2026"
-                        value="<?= isset($_POST['date']) ? htmlspecialchars($_POST['date']) : '' ?>">
+                        value="<?= htmlspecialchars($input['date']) ?>">
                 </div>
 
                 <!-- Category -->
@@ -171,9 +155,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <?php
                         $categories = ['Sayohat', 'Ovqat', 'Texnologiya', 'Kitob', 'Sport', 'Salomatlik', 'Biznes'];
                         foreach ($categories as $cat):
-                            $selected = (isset($_POST['category']) && $_POST['category'] === $cat) ? 'selected' : '';
+                            $selected = ($input['category'] === $cat) ? 'selected' : '';
                         ?>
-                            <option value="<?= $cat ?>" <?= $selected ?>><?= $cat ?></option>
+                            <option value="<?= htmlspecialchars($cat) ?>" <?= $selected ?>><?= htmlspecialchars($cat) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
@@ -188,7 +172,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         id="title"
                         name="title"
                         placeholder="Blog sarlavhasini kiriting"
-                        value="<?= isset($_POST['title']) ? htmlspecialchars($_POST['title']) : '' ?>">
+                        value="<?= htmlspecialchars($input['title']) ?>">
                 </div>
 
                 <!-- Description -->
@@ -199,7 +183,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <textarea
                         id="description"
                         name="description"
-                        placeholder="Blog haqida qisqaça tavsif yozing..."><?= isset($_POST['description']) ? htmlspecialchars($_POST['description']) : '' ?></textarea>
+                        placeholder="Blog haqida qisqaça tavsif yozing..."><?= htmlspecialchars($input['description']) ?></textarea>
                 </div>
 
                 <!-- Button text -->
@@ -212,7 +196,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         id="readMoreText"
                         name="readMoreText"
                         placeholder="Batafsil"
-                        value="<?= isset($_POST['readMoreText']) ? htmlspecialchars($_POST['readMoreText']) : 'Batafsil' ?>">
+                        value="<?= $_SERVER['REQUEST_METHOD'] === 'POST' ? htmlspecialchars($input['readMoreText']) : 'Batafsil' ?>">
                 </div>
             </div>
 

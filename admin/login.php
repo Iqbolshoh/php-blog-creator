@@ -7,8 +7,13 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
     exit;
 }
 
+function new_captcha(): string
+{
+    return substr(bin2hex(random_bytes(4)), 0, 5);
+}
+
 if (empty($_SESSION['captcha'])) {
-    $_SESSION['captcha'] = substr(uniqid(), -5);
+    $_SESSION['captcha'] = new_captcha();
 }
 
 // Default login credentials
@@ -19,40 +24,40 @@ $userPassword = '12345678';
 $errorMessage = '';
 
 // Validate the submitted form
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = is_string($_POST['username'] ?? null) ? trim($_POST['username']) : '';
+    $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
+    $captcha = is_string($_POST['captcha'] ?? null) ? trim($_POST['captcha']) : '';
 
-    if (empty($_POST['username'])) {
+    // Every attempt uses up the current captcha, so passwords cannot be guessed with one code
+    $expectedCaptcha = $_SESSION['captcha'];
+    $_SESSION['captcha'] = new_captcha();
+
+    if ($username === '') {
         $errorMessage = "Username maydonini töldiring!";
-    } elseif (strlen($_POST['username']) < 3) {
+    } elseif (strlen($username) < 3) {
         $errorMessage = "Username kamida 3 ta belgidan iborat bölişi kerak!";
-    } elseif (!preg_match('/^[a-z0-9_]+$/', $_POST['username'])) {
+    } elseif (!preg_match('/^[a-z0-9_]+$/', $username)) {
         $errorMessage = "Username faqat a-z, 0-9 va _ belgilaridan iborat bölişi mumkin!";
-    } elseif (empty($_POST['password'])) {
+    } elseif ($password === '') {
         $errorMessage = "Password maydonini töldiring!";
-    } elseif (strlen($_POST['password']) < 8) {
+    } elseif (strlen($password) < 8) {
         $errorMessage = "Password kamida 8 ta belgidan iborat bölişi kerak!";
-    } elseif (empty($_POST['captcha'])) {
+    } elseif ($captcha === '') {
         $errorMessage = "Raqamça maydonini töldiring!";
-    } elseif ($_SESSION['captcha'] != $_POST['captcha']) {
+    } elseif (!hash_equals($expectedCaptcha, $captcha)) {
         $errorMessage = "Raqamça xato!";
-
-        // Regenerate the captcha after a wrong attempt
-        $_SESSION['captcha'] = substr(uniqid(), -5);
+    } elseif (!hash_equals($userName, $username)) {
+        $errorMessage = "Bunaqa foydalanuvçi mavjud emas!";
+    } elseif (!hash_equals($userPassword, $password)) {
+        $errorMessage = "Parol xato!";
     } else {
-        $username = trim($_POST['username']);
-        $password = $_POST['password'];
-
-        if ($username !== $userName) {
-            $errorMessage = "Bunaqa foydalanuvçi mavjud emas!";
-        } elseif ($userPassword !== $password) {
-            $errorMessage = "Parol xato!";
-        } else {
-            // Successful login
-            $_SESSION['logged_in'] = true;
-            $_SESSION['username'] = $userName;
-            header("Location: ./index.php");
-            exit;
-        }
+        // Successful login: new session id against session fixation
+        session_regenerate_id(true);
+        $_SESSION['logged_in'] = true;
+        $_SESSION['username'] = $userName;
+        header("Location: ./index.php");
+        exit;
     }
 }
 ?>
@@ -92,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <!-- Username -->
         <div class="input-group">
             <i class="fas fa-user"></i>
-            <input type="text" name="username" placeholder="Username" value="<?= isset($_POST['username']) ? htmlspecialchars($_POST['username']) : '' ?>">
+            <input type="text" name="username" placeholder="Username" value="<?= htmlspecialchars($username ?? '') ?>">
         </div>
 
         <!-- Password -->
@@ -111,7 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 oncopy="return false"
                 oncut="return false"
                 oncontextmenu="return false">
-                <?= $_SESSION['captcha'] ?>
+                <?= htmlspecialchars($_SESSION['captcha']) ?>
             </p>
         </div>
 
