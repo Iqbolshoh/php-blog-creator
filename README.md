@@ -92,9 +92,9 @@ There is **no database**: every post is stored in one JSON file (`data/blogs.jso
    | `admin` | `12345678` |
 
    Type the 5-character code shown next to the code field.
-3. ➕ Click **Yangi blog yaratish** (new post), pick an image, fill in every field and save.
-4. ✏️ Use **Tahrirlash** (edit) to change a post, or **O'chirish** (delete) to remove it.
-5. 🚪 **Chiqish** logs you out.
+3. ➕ Click **Yangi blog yaratiş** (new post), pick an image, fill in every field and save.
+4. ✏️ Use **Tahrirlaş** (edit) to change a post, or **Öçiriş** (delete) to remove it.
+5. 🚪 **Çiqiş** logs you out.
 
 > 🔒 Change the default username and password in `admin/login.php` before you put the site online.
 
