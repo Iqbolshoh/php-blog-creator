@@ -1,12 +1,9 @@
 <?php
 session_start();
+require __DIR__ . '/helpers.php';
+require_login();
 
-if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
-    header("Location: login.php");
-    exit;
-}
-
-$blogs = json_decode(file_get_contents('../data/blogs.json'), true);
+$blogs = load_blogs();
 ?>
 
 <!DOCTYPE html>
@@ -65,14 +62,10 @@ $blogs = json_decode(file_get_contents('../data/blogs.json'), true);
                                     <td><strong><?= $i + 1 ?></strong></td>
                                     <td class="td-image">
                                         <?php
-                                        if (file_exists('../' . $blog['image'])) {
-                                            $imageUrl = '../' . $blog['image'];
-                                        } else {
-                                            $imageUrl = $blog['image'];
-                                        }
+                                        $imageUrl = preg_match('#^https?://#', (string) $blog['image']) ? $blog['image'] : '../' . $blog['image'];
                                         ?>
 
-                                        <img src="<?= $imageUrl ?>" alt="<?= htmlspecialchars($blog['alt']) ?>">
+                                        <img src="<?= htmlspecialchars($imageUrl) ?>" alt="<?= htmlspecialchars($blog['alt']) ?>">
                                     </td>
                                     <td class="td-date">
                                         <i class="far fa-calendar-alt" style="color:#b47c5a; margin-right:4px;"></i>
@@ -81,18 +74,19 @@ $blogs = json_decode(file_get_contents('../data/blogs.json'), true);
                                     <td>
                                         <span class="category-badge"><?= htmlspecialchars($blog['category']) ?></span>
                                     </td>
-                                    <td class="td-title"><?= htmlspecialchars($blog['title']) ?></td>
-                                    <td class="td-desc"><?= htmlspecialchars($blog['description']) ?></td>
+                                    <td><div class="td-title"><?= htmlspecialchars($blog['title']) ?></div></td>
+                                    <td><div class="td-desc"><?= htmlspecialchars($blog['description']) ?></div></td>
                                     <td><?= htmlspecialchars($blog['readMoreText']) ?></td>
                                     <td>
                                         <div class="action-btns">
                                             <!-- Edit button -->
-                                            <a href="edit.php?id=<?= $blog['id'] ?>" class="btn btn-edit">
+                                            <a href="edit.php?id=<?= urlencode((string) $blog['id']) ?>" class="btn btn-edit">
                                                 <i class="fas fa-pen-to-square"></i> Tahrirlaş
                                             </a>
                                             <!-- Delete form -->
                                             <form action="delete.php" method="POST" class="delete-form" onsubmit="return confirm('Rostdan ham uşbu blogni öçirmoqçimisiz?');">
-                                                <input type="hidden" name="id" value="<?= $blog['id'] ?>">
+                                                <?= csrf_field() ?>
+                                                <input type="hidden" name="id" value="<?= htmlspecialchars((string) $blog['id']) ?>">
                                                 <button type="submit" class="btn btn-delete">
                                                     <i class="fas fa-trash-can"></i> Öçiriş
                                                 </button>

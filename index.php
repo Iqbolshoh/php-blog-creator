@@ -25,27 +25,28 @@
         <div class="blog-grid">
 
             <?php
-            $blogs = json_decode(file_get_contents('./data/blogs.json'), true);
+            $blogs = json_decode((string) @file_get_contents(__DIR__ . '/data/blogs.json'), true);
+            $blogs = is_array($blogs) ? $blogs : [];
             ?>
 
             <?php foreach ($blogs as $blog) : ?>
                 <!-- Blog card -->
                 <article class="blog-card">
                     <img
-                        src="<?= $blog['image'] ?>"
-                        alt="<?= $blog['alt'] ?>"
+                        src="<?= htmlspecialchars((string) ($blog['image'] ?? '')) ?>"
+                        alt="<?= htmlspecialchars((string) ($blog['alt'] ?? '')) ?>"
                         class="blog-card-image"
                         loading="lazy">
                     <div class="blog-card-content">
                         <div class="blog-meta">
-                            <span class="blog-date"><i class="far fa-calendar-alt"></i> <?= $blog['date'] ?></span>
-                            <span class="blog-category"><?= $blog['category'] ?></span>
+                            <span class="blog-date"><i class="far fa-calendar-alt"></i> <?= htmlspecialchars((string) ($blog['date'] ?? '')) ?></span>
+                            <span class="blog-category"><?= htmlspecialchars((string) ($blog['category'] ?? '')) ?></span>
                         </div>
-                        <h2 class="blog-title"><?= $blog['title'] ?></h2>
+                        <h2 class="blog-title"><?= htmlspecialchars((string) ($blog['title'] ?? '')) ?></h2>
                         <p class="blog-description">
-                            <?= $blog['description'] ?>
+                            <?= htmlspecialchars((string) ($blog['description'] ?? '')) ?>
                         </p>
-                        <button class="read-more"> <?= $blog['readMoreText'] ?> <i class="fas fa-arrow-right"></i></button>
+                        <button class="read-more"> <?= htmlspecialchars((string) ($blog['readMoreText'] ?? '')) ?> <i class="fas fa-arrow-right"></i></button>
                     </div>
                 </article>
 

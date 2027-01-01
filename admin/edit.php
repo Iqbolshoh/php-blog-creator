@@ -1,25 +1,22 @@
 <?php
 session_start();
-
-if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
-    header("Location: login.php");
-    exit;
-}
+require __DIR__ . '/helpers.php';
+require_login();
 
 // Check the id parameter
-if (!isset($_GET['id']) || $_GET['id'] === '') {
+$id = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
+if ($id === '') {
     header("Location: index.php");
     exit;
 }
 
-$id = $_GET['id']; // May be a string or an integer
-$blogs = json_decode(file_get_contents('../data/blogs.json'), true);
+$blogs = load_blogs();
 
 // Find the post by id
 $blog = null;
 $blogIndex = null;
 foreach ($blogs as $i => $b) {
-    if ((string)$b['id'] === (string)$id) {
+    if (isset($b['id']) && (string)$b['id'] === $id) {
         $blog = $b;
         $blogIndex = $i;
         break;
@@ -33,85 +30,61 @@ if ($blog === null) {
 }
 
 $message = '';
-$messageType = '';
 $errorMessage = '';
 
 // Form submitted
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $input = [];
+    foreach (['alt', 'date', 'category', 'title', 'description', 'readMoreText'] as $field) {
+        $input[$field] = is_string($_POST[$field] ?? null) ? trim($_POST[$field]) : '';
+    }
+
     // Validation
-    if (empty($_POST['alt'])) {
+    if (!csrf_valid()) {
+        $errorMessage = "Sahifa eskirgan, qaytadan urinib köring!";
+    } elseif ($input['alt'] === '') {
         $errorMessage = "Rasm uçun alt matni kiriting!";
-    } elseif (empty($_POST['date'])) {
+    } elseif ($input['date'] === '') {
         $errorMessage = "Sana kiriting!";
-    } elseif (empty($_POST['category'])) {
+    } elseif ($input['category'] === '') {
         $errorMessage = "Kategoriyani tanlang!";
-    } elseif (empty($_POST['title'])) {
+    } elseif ($input['title'] === '') {
         $errorMessage = "Sarlavha kiriting!";
-    } elseif (empty($_POST['description'])) {
+    } elseif ($input['description'] === '') {
         $errorMessage = "Tavsif kiriting!";
-    } elseif (empty($_POST['readMoreText'])) {
+    } elseif ($input['readMoreText'] === '') {
         $errorMessage = "Batafsil tugmasi matnini kiriting!";
     } else {
-        // Keep the image
-        $imagePath = $blog['image']; // Current image
+        // Keep the current image unless a new one is uploaded
+        $imagePath = $blog['image'];
 
-        // A new image was uploaded
-        if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK && !empty($_FILES['image']['name'])) {
-            // Check the file size
-            if ($_FILES['image']['size'] > 5 * 1024 * 1024) {
-                $errorMessage = "Rasm hajmi 5 MB dan oşmasligi kerak!";
+        if (($_FILES['image']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+            $newImage = store_uploaded_image($_FILES['image'], $uploadError);
+
+            if ($newImage === null) {
+                $errorMessage = $uploadError;
             } else {
-                // Delete the old image
-                if (!empty($blog['image']) && strpos($blog['image'], 'http') !== 0) {
-                    $oldFile = '../' . $blog['image'];
-                    if (file_exists($oldFile)) {
-                        unlink($oldFile);
-                    }
-                }
-
-                $fileName = time() . '_' . basename($_FILES['image']['name']);
-                $targetFile = '../uploads/' . $fileName;
-
-                if (!is_dir('../uploads/')) {
-                    mkdir('../uploads/', 0755, true);
-                }
-
-                if (move_uploaded_file($_FILES['image']['tmp_name'], $targetFile)) {
-                    $imagePath = 'uploads/' . $fileName;
-                }
+                // Delete the old image only after the new one is stored
+                delete_uploaded_image($blog['image']);
+                $imagePath = $newImage;
             }
         }
 
-        if (empty($errorMessage)) {
+        if ($errorMessage === '') {
             // Update the post
-            $blogs[$blogIndex] = [
-                'id' => $blog['id'],
-                'image' => $imagePath,
-                'alt' => $_POST['alt'],
-                'date' => $_POST['date'],
-                'category' => $_POST['category'],
-                'title' => $_POST['title'],
-                'description' => $_POST['description'],
-                'readMoreText' => $_POST['readMoreText']
-            ];
-
-            file_put_contents('../data/blogs.json', json_encode($blogs, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+            $blogs[$blogIndex] = ['id' => $blog['id'], 'image' => $imagePath] + $input;
+            save_blogs($blogs);
 
             // Reload the updated post
             $blog = $blogs[$blogIndex];
             $message = "Blog muvaffaqiyatli yangilandi!";
-            $messageType = "success";
         }
     }
 }
 
 // Resolve the image URL
-$imageSrc = $blog['image'];
-if (strpos($imageSrc, 'http') === 0) {
-    $displaySrc = $imageSrc;
-} else {
-    $displaySrc = '../' . $imageSrc;
-}
+$imageSrc = (string) $blog['image'];
+$displaySrc = preg_match('#^https?://#', $imageSrc) ? $imageSrc : '../' . $imageSrc;
 ?>
 
 <!DOCTYPE html>
@@ -162,6 +135,7 @@ if (strpos($imageSrc, 'http') === 0) {
 
         <!-- Form -->
         <form method="POST" action="" enctype="multipart/form-data">
+            <?= csrf_field() ?>
             <div class="form-grid">
                 <!-- Current image -->
                 <div class="form-group full-width">
@@ -240,7 +214,7 @@ if (strpos($imageSrc, 'http') === 0) {
                         foreach ($categories as $cat):
                             $selected = ($blog['category'] === $cat) ? 'selected' : '';
                         ?>
-                            <option value="<?= $cat ?>" <?= $selected ?>><?= $cat ?></option>
+                            <option value="<?= htmlspecialchars($cat) ?>" <?= $selected ?>><?= htmlspecialchars($cat) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
@@ -297,7 +271,7 @@ if (strpos($imageSrc, 'http') === 0) {
 
     <!-- JavaScript -->
     <script>
-        const originalSrc = "<?= htmlspecialchars($displaySrc) ?>";
+        const originalSrc = <?= json_encode($displaySrc, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 
         function previewFile() {
             const fileInput = document.getElementById('image');

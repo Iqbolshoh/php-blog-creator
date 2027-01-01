@@ -1,29 +1,21 @@
 <?php
 session_start();
+require __DIR__ . '/helpers.php';
+require_login();
 
-if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
-    header("Location: login.php");
-    exit;
-}
-
-$blogs = json_decode(file_get_contents('../data/blogs.json'), true);
-
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $id = $_POST['id'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_valid()) {
+    $id = is_string($_POST['id'] ?? null) ? $_POST['id'] : '';
+    $blogs = load_blogs();
 
     foreach ($blogs as $i => $b) {
-        if ($b['id'] == $id) {
-
-            $imagePath = '../' . $b['image'];
-            if (file_exists($imagePath)) {
-                unlink($imagePath);
-            }
-
+        if (isset($b['id']) && (string)$b['id'] === $id) {
+            delete_uploaded_image($b['image'] ?? null);
             unset($blogs[$i]);
-            $blogs = array_values($blogs);
-            file_put_contents('../data/blogs.json', json_encode($blogs));
-            header("Location: index.php");
-            exit;
+            save_blogs($blogs);
+            break;
         }
     }
 }
+
+header("Location: index.php");
+exit;

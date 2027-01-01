@@ -206,6 +206,8 @@ tbody td {
     max-width: 200px;
     display: -webkit-box;
     -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     overflow: hidden;
 }
 
@@ -214,6 +216,8 @@ tbody td {
     max-width: 220px;
     display: -webkit-box;
     -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
     overflow: hidden;
     color: #6b5a48;
     font-size: 0.85rem;
